@@ -1,0 +1,81 @@
+# --- Secrets & environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- Node ---
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+notebooks/**/*.csv
+notebooks/**/*.parquet
+*-checkpoint.ipynb
+
+# --- Model weights & large artifacts ---
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.onnx
+models/
+weights/
+
+# --- Vector store local data ---
+chroma/
+.chroma/
+*.duckdb
+qdrant_storage/
+
+# --- Eval / benchmark outputs (keep summaries, ignore raw runs) ---
+evals/reports/raw/
+benchmarks/**/raw/
+
+# --- IDE & OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# --- Logs & temp ---
+*.log
+logs/
+tmp/
+.cache/

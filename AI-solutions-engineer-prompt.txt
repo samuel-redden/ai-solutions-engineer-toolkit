@@ -1,0 +1,35 @@
+For an AI Solutions Engineer working across industries, a repo becomes most useful when it captures the recurring patterns you'll redeploy from client to client. Here are the main categories worth covering.
+
+**Reference implementations of core patterns.** The work tends to repeat across engagements even if the domain doesn't. Build clean, well-commented examples of retrieval-augmented generation, agentic workflows with tool use, structured output extraction, multi-turn conversation handling, document processing pipelines, classification and routing, and evaluation harnesses. Each pattern should be runnable standalone and easy to lift into a client project.
+
+**Prompt library.** A curated collection of prompts organized by task type: summarization, extraction, classification, reasoning, code generation, data transformation. Include the rationale for design choices, known failure modes, and which models you've tested them against. This becomes your competitive advantage over time.
+
+**Model and provider abstraction layer.** A thin wrapper that lets you swap between Anthropic, OpenAI, open-source models, and Bedrock or Vertex without rewriting application logic. Clients have preferences (and procurement constraints) and you'll save weeks by having this ready.
+
+**Evaluation framework.** Reusable harness for running prompts against test sets, scoring outputs (exact match, semantic similarity, LLM-as-judge, rubric-based), tracking results over time, and comparing model or prompt versions. Industry-agnostic eval tooling is one of the highest-leverage things you can build once and reuse forever.
+
+**Data connectors and loaders.** Boilerplate for the common sources you keep hitting: PDFs, Word docs, spreadsheets, web pages, databases, S3, SharePoint, Confluence, Slack exports. Solve the parsing pain once.
+
+**Vector store and retrieval utilities.** Wrappers around the main vector databases (Pinecone, Weaviate, Qdrant, pgvector, Chroma) with a consistent interface, plus chunking strategies, embedding pipelines, and hybrid search patterns. Retrieval is where most RAG systems live or die.
+
+**Cost and token tracking.** Utilities to estimate, log, and report on token usage and spend per request, per session, and per user. Clients always ask "what will this cost at scale" and you want a real answer.
+
+**Guardrails and safety patterns.** Input validation, output filtering, prompt injection defenses, PII detection and redaction, content moderation hooks. Industry-agnostic but increasingly required for any serious deployment.
+
+**Observability and tracing.** Integration patterns for LangSmith, Langfuse, Arize, or homegrown logging. Captures full conversation traces, latency, errors, and lets you debug what actually happened in production.
+
+**Deployment templates.** Dockerfiles, docker-compose stacks, basic Kubernetes manifests, serverless function templates (Lambda, Cloud Run), and CI/CD pipelines. Clients run everywhere, so having reference deployments for each major target shortens engagements significantly.
+
+**Security baselines.** Given your background, this is where you can differentiate. Templates for secrets handling, network egress controls for AI workloads, audit logging, role-based access to models and data, and documentation patterns for security reviews. Most AI engineers underweight this; you shouldn't.
+
+**Demo and POC scaffolds.** Quick-start templates for the demos you give repeatedly: a Streamlit or Gradio chat app, a FastAPI service exposing a RAG endpoint, a simple agent loop. The goal is going from "client meeting on Tuesday" to "working demo on Wednesday."
+
+**Notebooks for exploration.** A `notebooks/` directory with Jupyter notebooks for prototyping, prompt iteration, and exploratory data analysis. Keep these separate from production code so the lines stay clear.
+
+**Documentation patterns.** Templates for architecture diagrams, runbooks, model cards, data flow diagrams, and client-facing deliverables. The engineering work matters less if you can't communicate it.
+
+**Benchmarks and known-good baselines.** Reference numbers for latency, accuracy, and cost on standard tasks across different models. When a client asks "is this performance reasonable," you'll have data.
+
+The meta-point: your repo should be the codified version of your engagement playbook. Every time you solve a problem at a client, ask "would I solve this the same way next time?" If yes, generalize it and add it to the repo. After a year of disciplined extraction, your time-to-value on new engagements drops dramatically and you start commanding higher rates because you're shipping in days what others take weeks to build.
+
+Want me to sketch out a concrete directory structure that organizes all of this?

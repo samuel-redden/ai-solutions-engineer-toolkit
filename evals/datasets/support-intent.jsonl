@@ -1,0 +1,10 @@
+{"id": "si-001", "input": "I was charged twice for my March subscription.", "expected": "billing"}
+{"id": "si-002", "input": "The export button throws a 500 error every time.", "expected": "technical"}
+{"id": "si-003", "input": "How do I reset my password?", "expected": "account"}
+{"id": "si-004", "input": "Can I get a refund for the unused seats on my plan?", "expected": "billing"}
+{"id": "si-005", "input": "The mobile app crashes on launch after the latest update.", "expected": "technical"}
+{"id": "si-006", "input": "Please close my account and delete my data.", "expected": "account"}
+{"id": "si-007", "input": "Do you have an office in Berlin?", "expected": "other"}
+{"id": "si-008", "input": "My invoice shows the wrong VAT rate.", "expected": "billing"}
+{"id": "si-009", "input": "I can't log in even with the correct password.", "expected": "account"}
+{"id": "si-010", "input": "What is your data retention policy?", "expected": "other"}

@@ -1,0 +1,11 @@
+# Base kustomization — overlays (dev / staging / prod) build on this.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - service.yaml
+
+# Secrets are NOT defined here. Each overlay wires its own — from a sealed
+# secret, an external-secrets operator, or the cloud's secret manager.
+# Never commit a Secret manifest with real values.

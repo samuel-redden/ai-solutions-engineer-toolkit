@@ -1,0 +1,53 @@
+# Local stack: API service + worker + a vector DB + Postgres.
+# Brings up everything a RAG engagement needs to develop against locally.
+#
+#   docker compose -f deployments/docker/docker-compose.yml up
+#
+# Secrets come from the repo-root .env — never bake them into an image.
+
+services:
+  api:
+    build:
+      context: ../../..
+      dockerfile: deployments/docker/api-service/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../../../.env
+    depends_on:
+      - qdrant
+      - postgres
+
+  worker:
+    build:
+      context: ../../..
+      dockerfile: deployments/docker/worker/Dockerfile
+    env_file:
+      - ../../../.env
+    depends_on:
+      - qdrant
+      - postgres
+
+  # Vector store — Qdrant is easy to self-host and good at filtered search.
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # Postgres with pgvector — the "one fewer system" vector-store option.
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: vectors
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  qdrant_data:
+  pg_data:

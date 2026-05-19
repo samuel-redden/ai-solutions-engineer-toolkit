@@ -1,0 +1,8 @@
+Retrieval-augmented generation grounds a language model in external data
+retrieved at query time. It reduces hallucination and lets a model answer
+questions about private or recent information without retraining.
+
+Retrieval quality is the dominant factor in RAG accuracy. A strong model on
+weak retrieval produces confident wrong answers.
+
+Contact the project lead at jordan.lee@example.com or call 555-123-4567.

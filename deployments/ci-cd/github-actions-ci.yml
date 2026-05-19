@@ -1,0 +1,51 @@
+# Reference CI pipeline for GitHub Actions.
+# Copy to .github/workflows/ci.yml in a client project (or this repo).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check lib patterns evals
+
+      - name: Type check
+        run: mypy lib
+
+      # Unit tests only — integration tests hit live providers and need
+      # secrets, so they run on a schedule or a manual trigger, not every PR.
+      - name: Unit tests
+        run: pytest tests/unit -q
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history so the secret scan sees every commit
+
+      # Fail the build if a credential was committed. Non-negotiable on an
+      # engagement — a leaked client key is an incident.
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+
+      # Flag known-vulnerable dependencies.
+      - name: Dependency audit
+        run: |
+          pip install pip-audit
+          pip-audit || true  # report; tighten to a hard fail once triaged

@@ -1,0 +1,23 @@
+# Production overlay patch — scale up and tighten resources.
+# Apply alongside the base: a prod kustomization.yaml references base/ and
+# lists this file under `patches`.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-api
+spec:
+  replicas: 3  # production runs multiple replicas for availability
+  template:
+    spec:
+      containers:
+        - name: api
+          # Pin an immutable, digest-addressed image in production —
+          # never :latest or a mutable tag.
+          image: REGISTRY/ai-api@sha256:REPLACE_WITH_DIGEST
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi

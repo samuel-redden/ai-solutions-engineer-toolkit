@@ -1,0 +1,54 @@
+# Default-deny egress for the AI workload, plus a narrow allowlist.
+# Apply to the namespace running the inference service.
+#
+# NOTE: NetworkPolicy egress rules work on IP/port, not hostnames. To allow
+# only specific *hostnames* (model API domains), pair this with a CNI that
+# supports FQDN policy (Cilium) or route egress through a proxy that enforces
+# the domain allowlist. This manifest is the IP/port baseline.
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-default-deny-egress
+  namespace: ai-workload
+spec:
+  podSelector: {}          # all pods in the namespace
+  policyTypes:
+    - Egress
+  egress: []               # deny all egress by default
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-allow-egress
+  namespace: ai-workload
+spec:
+  podSelector:
+    matchLabels:
+      app: ai-api
+  policyTypes:
+    - Egress
+  egress:
+    # DNS resolution — required for the pod to resolve anything at all.
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # HTTPS to model provider APIs. Restrict `to` to the provider CIDR ranges,
+    # or (preferred) enforce the hostname allowlist at an egress proxy / Cilium
+    # FQDN policy. 443 only — no plaintext egress.
+    - to: []
+      ports:
+        - protocol: TCP
+          port: 443
+    # Internal vector store — private traffic, stays in-cluster.
+    - to:
+        - podSelector:
+            matchLabels:
+              app: vector-store
+      ports:
+        - protocol: TCP
+          port: 6333
