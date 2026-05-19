@@ -1,3 +1,6 @@
+# --- Planning / scratch (not repo artifacts) ---
+AI-solutions-engineer-prompt.txt
+
 # --- Secrets & environment ---
 .env
 .env.*
